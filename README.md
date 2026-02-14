@@ -20,40 +20,8 @@ This project is designed for OCI `VM.Standard.A1.Flex` (4 OCPU / 24GB RAM), wher
 ## Quick start
 
 ```bash
-mkdir -p ~/llm-server/ollama_data
-cd ~/llm-server
-```
-
-Create `docker-compose.yml`:
-
-```yaml
-services:
-  ollama:
-    image: ollama/ollama:latest
-    container_name: ollama-api
-    restart: always
-    ports:
-      - "11434:11434"
-    volumes:
-      - ./ollama_data:/root/.ollama
-    environment:
-      - OLLAMA_HOST=0.0.0.0
-      - OLLAMA_NUM_PARALLEL=2
-      - OLLAMA_KEEP_ALIVE=-1
-      - OLLAMA_MAX_LOADED_MODELS=1
-    deploy:
-      resources:
-        limits:
-          memory: 20G
-    ulimits:
-      memlock:
-        soft: -1
-        hard: -1
-```
-
-Start:
-
-```bash
+git clone https://github.com/iimuz/ollama-oci-docker.git
+cd ollama-oci-docker
 docker compose up -d
 docker exec -it ollama-api ollama pull deepseek-r1-lite
 ```
@@ -85,3 +53,8 @@ curl http://localhost:11434/v1/chat/completions \
 
 - Persist models in `ollama_data/`.
 - Back up `ollama_data/` regularly to avoid re-downloading models.
+
+## Security note
+
+- Ollama has no built-in authentication; restrict inbound access to port `11434` at OCI firewall/security list level.
+- For production exposure, place Ollama behind a reverse proxy with authentication and TLS.

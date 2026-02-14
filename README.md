@@ -8,14 +8,9 @@ This project is designed for OCI `VM.Standard.A1.Flex` (4 OCPU / 24GB RAM), wher
 
 ## Target architecture
 
-- OCI Always Free (Arm64)
+- OCI
 - Ubuntu 24.04 LTS or Oracle Linux 9
 - Docker + Ollama (`ollama/ollama:latest`)
-
-## Recommended model strategy
-
-- Primary: `deepseek-r1-lite` (MoE, strong reasoning/coding)
-- Secondary: `qwen3` MoE variants for Japanese/general tasks
 
 ## Quick start
 
@@ -23,7 +18,7 @@ This project is designed for OCI `VM.Standard.A1.Flex` (4 OCPU / 24GB RAM), wher
 git clone https://github.com/iimuz/ollama-oci-docker.git
 cd ollama-oci-docker
 docker compose up -d
-docker exec -it ollama-api ollama pull deepseek-r1-lite
+docker exec -it ollama-api ollama pull qwen3:4b
 ```
 
 ## API usage

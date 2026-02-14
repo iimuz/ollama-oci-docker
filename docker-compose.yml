@@ -3,10 +3,11 @@ services:
     image: ollama/ollama:latest
     container_name: ollama-api
     restart: always
+    user: "1001:1001"
     ports:
       - "11434:11434"
     volumes:
-      - ./ollama_data:/root/.ollama
+      - ./ollama_data:/.ollama
     environment:
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_NUM_PARALLEL=2
@@ -15,8 +16,10 @@ services:
     deploy:
       resources:
         limits:
-          memory: 20G
+          memory: 10G
+    cap_add:
+      - IPC_LOCK
     ulimits:
       memlock:
-        soft: -1
-        hard: -1
+        soft: 10200547328 # 9.5 GiB
+        hard: 10737418240 # 10 Gib
